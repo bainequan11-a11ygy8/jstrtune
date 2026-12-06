@@ -1,0 +1,22 @@
+name: Build jstrtune
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+uses: actions/checkout@v4
+name: Configure
+run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+name: Build
+run: cmake --build build --config Release
+name: Collect VST3
+shell: bash
+run: |
+mkdir out
+cp -r build/_artefacts/Release/VST3/.vst3 out/
+uses: actions/upload-artifact@v4
+with:
+name: jstrtune-VST3
+path: out
